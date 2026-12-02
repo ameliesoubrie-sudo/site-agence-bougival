@@ -209,6 +209,8 @@ def pages(g):
 <p>Les textes et la mise en page de ce site ne peuvent pas être reproduits sans autorisation. Gan Assurances est une marque de sa société titulaire.</p>
 </div></section>'''
 
+    audience = ("<p>Pour connaître le nombre de visites et les pages consultées, le site utilise Cloudflare Web Analytics. Cet outil fonctionne sans cookie, ne suit pas les visiteurs d'un site à l'autre et ne permet pas de vous identifier : aucun consentement n'est donc demandé.</p>"
+                if g["CF_TOKEN"] else "<p>Aucun outil de suivi n'est utilisé : aucune donnée n'est envoyée à un service tiers quand vous naviguez.</p>")
     confid = f'''<section class="sec tight"><div class="wrap prose">
 <h2>Les données que vous me confiez</h2>
 <p>Quand vous remplissez le formulaire de contact, vous me transmettez votre nom, votre numéro de téléphone, éventuellement votre email et le contenu de votre message. Ces informations me servent uniquement à vous répondre et à préparer votre demande de devis ou de rendez-vous.</p>
@@ -219,8 +221,9 @@ def pages(g):
 <h2>Vos droits</h2>
 <p>Vous pouvez à tout moment demander à consulter, corriger ou supprimer vos données, ou vous opposer à leur utilisation. Il suffit de m'en faire la demande à l'agence, par courrier ou par téléphone au {A["tel"]}. Vous pouvez aussi saisir la CNIL (<a href="https://www.cnil.fr" rel="noopener">www.cnil.fr</a>).</p>
 <p>Si vous ne souhaitez pas être démarché par téléphone, vous pouvez vous inscrire gratuitement sur la liste d'opposition Bloctel.</p>
-<h2>Cookies</h2>
-<p>Ce site ne dépose aucun cookie publicitaire ni aucun outil de suivi. Les polices de caractères sont hébergées directement sur le site : aucune donnée n'est envoyée à un service tiers quand vous naviguez.</p>
+<h2>Cookies et mesure d'audience</h2>
+<p>Ce site ne dépose aucun cookie publicitaire. Les polices de caractères sont hébergées directement sur le site.</p>
+{audience}
 </div></section>'''
 
     P = lambda **k: k

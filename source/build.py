@@ -26,6 +26,10 @@ A = {
 }
 
 ROOT = Path(__file__).parent
+# Mesure d'audience Cloudflare Web Analytics : coller l'identifiant du site dans cloudflare-token.txt (fichier vide = pas de mesure)
+_tok = ROOT / "cloudflare-token.txt"
+CF_TOKEN = "".join(c for c in (_tok.read_text() if _tok.exists() else "") if c.isalnum())
+CF_SNIPPET = (f"""<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CF_TOKEN}"}}'></script>\n""" if CF_TOKEN else "")
 import hashlib
 VER = hashlib.md5((ROOT / "static/css/style.css").read_bytes() + (ROOT / "static/js/site.js").read_bytes()).hexdigest()[:8]
 DIST = ROOT / "docs"
@@ -293,6 +297,7 @@ def render(p):
 </main>
 {footer()}
 <script src="{{R}}js/site.js?v={VER}" defer></script>
+{CF_SNIPPET}
 </body>
 </html>
 '''
